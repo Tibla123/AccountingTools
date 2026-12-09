@@ -1,43 +1,26 @@
-# Accounting Tools
+# Accounting Tools website
 
-Marketing website for Accounting Tools (accounting, tax, payroll and advisory services). Built with React, Vite and Tailwind CSS, and deployed on Vercel.
+A plain HTML website: no framework, no build step, no Base44.
 
-## Run locally
+## Structure
 
-```bash
-npm install
-npm run dev
-```
+- `index.html`: home page
+- `<page>.html`: every other page, e.g. `about.html` is served at `/about`
+- `404.html`: page shown for unknown addresses
+- `assets/styles.css`: all styling
+- `assets/site.js`: interactions (services dropdown, mobile menu, FAQ topics, quote form)
+- `api/send-contact-email.mjs`: Vercel function that emails quote-form enquiries through Resend
+- `robots.txt`, `sitemap.xml`, `google956e454e9662a2482.html`: SEO and Google Search Console verification
 
-Open the URL Vite prints (typically `http://localhost:5173`).
+## Editing
 
-The quote form's email option calls the `/api/send-contact-email` Vercel function, which only runs on Vercel or under `npx vercel dev`. The WhatsApp option works anywhere.
+Open any `index.html` in a text editor and change the text directly. The header and footer are repeated in every page, so a change to either must be made in each file.
 
-## Build
+## Deploying on Vercel
 
-```bash
-npm run build
-```
+1. Push these files to the GitHub repository linked to the Vercel project. No build settings are needed: `vercel.json` tells Vercel to serve the files as they are.
+2. Add the environment variable `RESEND_API_KEY` (Project → Settings → Environment Variables) so the quote form's Email option can send. The WhatsApp option works without it.
 
-Output goes to `dist/`.
+## Images
 
-## Deploy on Vercel
-
-1. Import this repository in Vercel (Add New → Project). Settings come from `vercel.json`: framework Vite, build `npm run build`, output `dist`.
-2. Under Project → Settings → Environment Variables, add:
-   - `RESEND_API_KEY`: API key from Resend, used to email quote-form enquiries.
-3. Deploy. Every push to `main` redeploys automatically.
-
-`vercel.json` also sends every non-`/api` path to `index.html`, so page routes such as `/about` and `/contact` work on refresh and direct links.
-
-## Contact form email
-
-`api/send-contact-email.js` sends enquiries through Resend to the addresses in `TO_EMAILS`, from `noreply@accountingtoolz.co.za`. The sending domain must be verified in Resend.
-
-## Project structure
-
-- `src/App.jsx`: routes
-- `src/components/accounting/`: site pages and sections
-- `src/lib/accountingData.js`, `faqData.js`, `locationData.js`: site content
-- `api/`: Vercel serverless functions
-- `public/`: static files served as-is (robots.txt, sitemap.xml, Google verification)
+The logo and photos are still loaded from their original Base44 image addresses. To host them yourself, put the files in an `images/` folder and replace those addresses in the HTML files and `assets/styles.css`.

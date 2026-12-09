@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://accountingtoolz.co.za/sitemap.xml
