@@ -7,7 +7,7 @@
   var CONTACT_EMAIL = "modise@accounting-t.com";
   var EMAIL_ENDPOINT = "/api/send-contact-email";
   var PACKAGES = [
-    { name: "Starter Compliance", price: "R2,500 – R3,500 / mo", best: "Freelancers & start-ups · no employees" },
+    { name: "Starter Compliance", price: "R2,000 – R3,500 / mo", best: "Freelancers & start-ups · no employees" },
     { name: "Payroll & Tax Compliance", price: "R3,500 – R10,000 / mo", best: "Businesses with employees" }
   ];
   var WA_ICON =
